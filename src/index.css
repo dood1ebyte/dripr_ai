@@ -1,0 +1,270 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600;1,700&family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Outfit:wght@200;300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Shadcn compat */
+    --background: 30 25% 97%;
+    --foreground: 35 20% 10%;
+    --card: 30 20% 95%;
+    --card-foreground: 35 20% 10%;
+    --popover: 30 20% 95%;
+    --popover-foreground: 35 20% 10%;
+    --primary: 38 46% 52%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 30 15% 90%;
+    --secondary-foreground: 35 15% 25%;
+    --muted: 30 10% 93%;
+    --muted-foreground: 35 10% 50%;
+    --accent: 38 46% 52%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 4 65% 45%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 30 12% 88%;
+    --input: 30 12% 88%;
+    --ring: 38 46% 52%;
+    --radius: 0.5rem;
+
+    /* DRIPR Fashion Palette */
+    --d-bg:         #F7F4EF;
+    --d-surface:    #F0EBE2;
+    --d-surface-2:  #E8E1D6;
+    --d-card:       rgba(0,0,0,0.028);
+    --d-card-hover: rgba(0,0,0,0.05);
+
+    /* Ink */
+    --d-ink:        #1C1912;
+    --d-ink-2:      #4A4035;
+    --d-ink-3:      #9A8E80;
+    --d-ink-4:      #C8BFB2;
+
+    /* Accents */
+    --d-gold:       #B8975A;
+    --d-gold-light: #D4B87A;
+    --d-gold-dim:   rgba(184,151,90,0.12);
+    --d-gold-border:rgba(184,151,90,0.28);
+    --d-gold-glow:  rgba(184,151,90,0.18);
+
+    --d-sand:       #C4A882;
+    --d-sand-dim:   rgba(196,168,130,0.12);
+    --d-sage:       #7A9E8A;
+    --d-blush:      #C4907A;
+    --d-slate:      #6A7E8A;
+    --d-red:        #C0392B;
+
+    /* Borders */
+    --d-border:        rgba(0,0,0,0.07);
+    --d-border-mid:    rgba(0,0,0,0.12);
+    --d-border-strong: rgba(0,0,0,0.2);
+
+    /* Legacy compat */
+    --d-lime: #B8975A;
+    --d-lime-border: rgba(184,151,90,0.28);
+    --d-text: #1C1912;
+    --d-text-2: #9A8E80;
+    --d-text-3: #C8BFB2;
+
+    /* Easings */
+    --ease-expo:     cubic-bezier(0.16,1,0.3,1);
+    --ease-spring:   cubic-bezier(0.34,1.56,0.64,1);
+    --ease-silk:     cubic-bezier(0.25,0.46,0.45,0.94);
+    --ease-dramatic: cubic-bezier(0.76,0,0.24,1);
+  }
+}
+
+@layer base {
+  * { @apply border-border; box-sizing: border-box; }
+  html { background: var(--d-bg); overflow-x: hidden; }
+  body {
+    background: var(--d-bg);
+    color: var(--d-ink);
+    font-family: 'Outfit', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+  /* Subtle paper grain */
+  body::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    pointer-events: none;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-size: 200px;
+    animation: grain 0.8s steps(1) infinite;
+  }
+  ::-webkit-scrollbar { width: 0; }
+}
+
+/* Typography */
+.font-display  { font-family: 'Bebas Neue', sans-serif; letter-spacing: 0.06em; }
+.font-serif    { font-family: 'Playfair Display', Georgia, serif; }
+.font-mono     { font-family: 'Space Mono', monospace; }
+.font-body     { font-family: 'Outfit', system-ui, sans-serif; }
+
+.dripr-brand {
+  font-family: 'Bebas Neue', sans-serif;
+  letter-spacing: 0.22em;
+  font-size: 1.5rem;
+  color: var(--d-ink);
+}
+
+@layer utilities {
+  .gold-text  { color: var(--d-gold); }
+  .ink-text   { color: var(--d-ink); }
+  .muted-text { color: var(--d-ink-3); }
+
+  .gold-glow  { box-shadow: 0 0 40px rgba(184,151,90,0.22), 0 0 80px rgba(184,151,90,0.08); }
+
+  .glass {
+    background: rgba(247,244,239,0.88);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(0,0,0,0.06);
+  }
+  .glass-dark {
+    background: rgba(28,25,18,0.88);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .glass-card {
+    background: var(--d-card);
+    border: 1px solid var(--d-border);
+  }
+  .glass-card-mid {
+    background: rgba(0,0,0,0.03);
+    border: 1px solid var(--d-border-mid);
+  }
+
+  /* Editorial text styles */
+  .text-label {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.58rem;
+    font-weight: 400;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--d-ink-3);
+  }
+  .text-data {
+    font-family: 'Space Mono', monospace;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+    color: var(--d-ink-2);
+  }
+  .slam-text {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 0.04em;
+    line-height: 0.9;
+    color: var(--d-ink);
+  }
+  .editorial-serif {
+    font-family: 'Playfair Display', Georgia, serif;
+    font-style: italic;
+    color: var(--d-ink);
+    line-height: 1.3;
+  }
+
+  /* Layout */
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  .press-scale { transition: transform 0.1s var(--ease-spring); }
+  .press-scale:active { transform: scale(0.97); }
+
+  /* Scanner corners — warm version */
+  .scanner-corner {
+    position: absolute;
+    width: 22px; height: 22px;
+    border-color: var(--d-gold);
+    border-style: solid;
+    border-width: 0;
+  }
+  .scanner-corner.tl { top: 0; left: 0; border-top-width: 1.5px; border-left-width: 1.5px; }
+  .scanner-corner.tr { top: 0; right: 0; border-top-width: 1.5px; border-right-width: 1.5px; }
+  .scanner-corner.bl { bottom: 0; left: 0; border-bottom-width: 1.5px; border-left-width: 1.5px; }
+  .scanner-corner.br { bottom: 0; right: 0; border-bottom-width: 1.5px; border-right-width: 1.5px; }
+
+  .h-scroll {
+    display: flex; overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none; gap: 10px; padding: 4px 2px;
+  }
+  .h-scroll::-webkit-scrollbar { display: none; }
+
+  /* Divider lines */
+  .h-rule { border: none; border-top: 1px solid var(--d-border); }
+  .h-rule-mid { border: none; border-top: 1px solid var(--d-border-mid); }
+
+  /* Cards */
+  .fashion-card {
+    background: rgba(255,255,255,0.5);
+    border: 1px solid var(--d-border);
+    border-radius: 16px;
+  }
+  .fashion-card-dark {
+    background: var(--d-ink);
+    border: none;
+    border-radius: 16px;
+  }
+
+  .wardrobe-item { transition: transform 0.25s var(--ease-expo); }
+  .wardrobe-item:active { transform: scale(0.97); }
+
+  /* Stability ring states */
+  .stability-idle    { stroke: rgba(0,0,0,0.12); }
+  .stability-low     { stroke: var(--d-sand); }
+  .stability-medium  { stroke: var(--d-gold); }
+  .stability-high    { stroke: var(--d-ink); }
+}
+
+/* Animations */
+@keyframes grain {
+  0%,100%{transform:translate(0,0)} 16%{transform:translate(-1px,2px)} 33%{transform:translate(2px,-1px)}
+  50%{transform:translate(-2px,-1px)} 66%{transform:translate(2px,1px)} 83%{transform:translate(-1px,-2px)}
+}
+@keyframes scan-beam {
+  0%{transform:translateY(-4px);opacity:0} 5%{opacity:1} 95%{opacity:1} 100%{transform:translateY(100vh);opacity:0}
+}
+@keyframes breathe { 0%,100%{opacity:0.5;transform:scale(1)} 50%{opacity:1;transform:scale(1.04)} }
+@keyframes spin-slow { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
+@keyframes spin-reverse { from{transform:rotate(360deg)} to{transform:rotate(0deg)} }
+@keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+@keyframes pulse-ring { 0%{transform:scale(1);opacity:0.4} 100%{transform:scale(1.9);opacity:0} }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+@keyframes slide-up { from{opacity:0;transform:translateY(24px)} to{opacity:1;transform:translateY(0)} }
+@keyframes flash { 0%{opacity:0} 20%{opacity:0.7} 100%{opacity:0} }
+@keyframes shimmer { 0%{background-position:-200% 0} 100%{background-position:200% 0} }
+@keyframes ring-draw { from{stroke-dashoffset:251} to{stroke-dashoffset:var(--ring-offset,0)} }
+@keyframes count-in { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+@keyframes reveal-right { from{clip-path:inset(0 100% 0 0)} to{clip-path:inset(0 0% 0 0)} }
+@keyframes hold-ring {
+  0%   { stroke-dashoffset: 251; }
+  100% { stroke-dashoffset: 0; }
+}
+@keyframes success-pop { 0%{transform:scale(1)} 50%{transform:scale(1.15)} 100%{transform:scale(1)} }
+
+.animate-scan-beam   { animation: scan-beam 4s ease-in-out infinite; }
+.animate-breathe     { animation: breathe 2.8s ease-in-out infinite; }
+.animate-spin-slow   { animation: spin-slow 14s linear infinite; }
+.animate-spin-reverse{ animation: spin-reverse 18s linear infinite; }
+.animate-float       { animation: float 5s ease-in-out infinite; }
+.animate-pulse-ring  { animation: pulse-ring 2.2s ease-out infinite; }
+.animate-blink       { animation: blink 1.2s step-end infinite; }
+.animate-slide-up    { animation: slide-up 0.7s var(--ease-expo) forwards; }
+.animate-flash       { animation: flash 0.5s ease-out forwards; }
+.animate-shimmer     { animation: shimmer 2.5s linear infinite; }
+.animate-hold-ring   { animation: hold-ring 1.6s linear forwards; }
+
+.ring-animated {
+  animation: ring-draw 1.8s cubic-bezier(0.34,1,0.64,1) 0.3s forwards;
+  stroke-dasharray: 251;
+  stroke-dashoffset: 251;
+}
+
+#root { max-width: none; margin: 0; padding: 0; text-align: left; }
